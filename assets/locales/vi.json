@@ -153,7 +153,7 @@
   "full_name": "Tên đầy đủ",
   "darkmode": "Chế độ",
   "podcast": "Podcast",
-  "liveevents": "Bộ phim",
+  "liveevents": "Video",
   "onwards": "Trở đi",
   "free": "Miễn phí",
   "freeevntdiscription": "Hãy đến sớm để xem sự kiện trực tiếp này hoàn toàn miễn phí",
@@ -175,5 +175,10 @@
   "playyourevent": "Xem video của bạn",
   "readmore": "  Đọc thêm",
   "readless": " Đọc ít hơn",
-  "paid": "Trả"
+  "paid": "Trả",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

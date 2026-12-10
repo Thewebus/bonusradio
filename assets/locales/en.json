@@ -149,11 +149,11 @@
   "mobile_number": "Mobile Number",
   "donthaveanaccount": "Don't have an Account?",
   "alreadyhaveanaccount": "Already have an Account?",
-  "register": "Register",
+  "register": "Create account",
   "full_name": "FullName",
   "darkmode": "Mode",
   "podcast": "Podcasts",
-  "liveevents": "Movies",
+  "liveevents": "Videos",
   "onwards": "Onwards",
   "free": "Free",
   "freeevntdiscription": "Get there early to watch this live event absolutely free",
@@ -175,5 +175,10 @@
   "playyourevent": "Watch Your Video",
   "readmore": "  Read More",
   "readless": " Read less",
-  "paid": "Paid"
+  "paid": "Paid",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

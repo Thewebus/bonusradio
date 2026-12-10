@@ -153,7 +153,7 @@
   "full_name": "પૂરું નામ",
   "darkmode": "સ્થિતિ",
   "podcast": "પોડકાસ્ટ",
-  "liveevents": "ફિલ્મો",
+  "liveevents": "વીડિયો",
   "onwards": "આગળ",
   "free": "મફત",
   "freeevntdiscription": "આ લાઇવ ઇવેન્ટ સંપૂર્ણપણે મફત જોવા માટે વહેલા પહોંચો",
@@ -175,5 +175,10 @@
   "playyourevent": "તમારો વીડિયો જુઓ",
   "readmore": "  વધુ વાંચો",
   "readless": " ઓછું વાંચો",
-  "paid": "ચૂકવેલ"
+  "paid": "ચૂકવેલ",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

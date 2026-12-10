@@ -81,7 +81,7 @@ class _NormalLoginState extends State<NormalLogin> {
                   text: "enteryouremailandpasswordtologin",
                   multilanguage: true,
                   fontsize: Dimens.textMedium,
-                  maxline: 1,
+                  maxline: 2,
                   inter: 1,
                   overflow: TextOverflow.ellipsis,
                   textalign: TextAlign.left,
@@ -314,7 +314,7 @@ class _NormalLoginState extends State<NormalLogin> {
           context,
           MaterialPageRoute(
             builder: (context) {
-              return const Register();
+              return const Register(fromEmailLogin: true);
             },
           ),
         );
@@ -336,7 +336,7 @@ class _NormalLoginState extends State<NormalLogin> {
           const SizedBox(width: 5),
           MyText(
               color: colorPrimary,
-              text: "register",
+              text: "createaccount",
               fontsize: Dimens.textSmall,
               maxline: 1,
               fontwaight: FontWeight.w500,

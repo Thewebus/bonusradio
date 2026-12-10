@@ -153,7 +153,7 @@
   "full_name": "Vollständiger Name",
   "darkmode": "Modus",
   "podcast": "Podcasts",
-  "liveevents": "Filme",
+  "liveevents": "Videos",
   "onwards": "Weiter",
   "free": "Frei",
   "freeevntdiscription": "Seien Sie frühzeitig dort, um dieses Live-Event absolut kostenlos zu sehen",
@@ -175,5 +175,10 @@
   "playyourevent": "Ihr Video ansehen",
   "readmore": "  Mehr lesen",
   "readless": " Weniger lesen",
-  "paid": "Bezahlt"
+  "paid": "Bezahlt",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

@@ -153,7 +153,7 @@
   "full_name": "Ad Soyad",
   "darkmode": "Mod",
   "podcast": "Podcast'ler",
-  "liveevents": "Filmler",
+  "liveevents": "Videolar",
   "onwards": "İleri",
   "free": "Özgür",
   "freeevntdiscription": "Bu canlı etkinliği tamamen ücretsiz izlemek için oraya erken gelin",
@@ -175,5 +175,10 @@
   "playyourevent": "Videonuzu İzleyin",
   "readmore": "  Devamını oku",
   "readless": " Daha az oku",
-  "paid": "Paralı"
+  "paid": "Paralı",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

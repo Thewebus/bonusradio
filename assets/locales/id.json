@@ -153,7 +153,7 @@
   "full_name": "Nama Lengkap",
   "darkmode": "Mode",
   "podcast": "Podcast",
-  "liveevents": "Film",
+  "liveevents": "Video",
   "onwards": "Dan seterusnya",
   "free": "Bebas",
   "freeevntdiscription": "Datanglah lebih awal untuk menyaksikan siaran langsung ini secara gratis",
@@ -175,5 +175,10 @@
   "playyourevent": "Tonton Video Anda",
   "readmore": "  Baca selengkapnya",
   "readless": " Baca lebih sedikit",
-  "paid": "Dibayar"
+  "paid": "Dibayar",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

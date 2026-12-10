@@ -153,7 +153,7 @@
   "full_name": "Volledige naam",
   "darkmode": "Modus",
   "podcast": "Podcasts",
-  "liveevents": "Films",
+  "liveevents": "Video's",
   "onwards": "Verder",
   "free": "Vrij",
   "freeevntdiscription": "Zorg dat je er vroeg bij bent om dit live-evenement helemaal gratis te bekijken",
@@ -175,5 +175,10 @@
   "playyourevent": "Bekijk uw video",
   "readmore": "  Lees meer",
   "readless": " Lees minder",
-  "paid": "Betaald"
+  "paid": "Betaald",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

@@ -153,7 +153,7 @@
   "full_name": "الاسم الكامل",
   "darkmode": "الوضع",
   "podcast": "البودكاست",
-  "liveevents": "الأفلام",
+  "liveevents": "فيديوهات",
   "onwards": "فصاعدا",
   "free": "حر",
   "freeevntdiscription": "يمكنك الوصول مبكرًا لمشاهدة هذا الحدث المباشر مجانًا تمامًا",
@@ -175,5 +175,10 @@
   "playyourevent": "شاهد الفيديو الخاص بك",
   "readmore": "  اقرأ المزيد",
   "readless": " اقرأ أقل",
-  "paid": "مدفوع"
+  "paid": "مدفوع",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

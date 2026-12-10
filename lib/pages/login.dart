@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 import 'package:myBonus/pages/home.dart';
 import 'package:myBonus/pages/normallogin.dart';
 import 'package:myBonus/pages/otp.dart';
+import 'package:myBonus/pages/register.dart';
 import 'package:myBonus/provider/generalprovider.dart';
 import 'package:myBonus/utils/color.dart';
 import 'package:myBonus/utils/constant.dart';
@@ -167,10 +168,58 @@ class _LoginState extends State<Login> {
                   }
                 },
               ),
+              const SizedBox(height: 5),
+              signUpSection(),
+              const SizedBox(height: 20),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget signUpSection() {
+    return Column(
+      children: [
+        MyText(
+            color: gray,
+            text: "autoaccounthint",
+            multilanguage: true,
+            fontsize: Dimens.textSmall,
+            maxline: 3,
+            textalign: TextAlign.center,
+            fontwaight: FontWeight.w400),
+        InkWell(
+          onTap: () {
+            if (generalProvider.isProgressLoading) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const Register()),
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 5,
+              children: [
+                MyText(
+                    color: gray,
+                    text: "donthaveanaccount",
+                    multilanguage: true,
+                    fontsize: Dimens.textMedium,
+                    fontwaight: FontWeight.w400),
+                MyText(
+                    color: colorPrimary,
+                    text: "createaccount",
+                    multilanguage: true,
+                    fontsize: Dimens.textMedium,
+                    fontwaight: FontWeight.w600),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -204,9 +253,8 @@ class _LoginState extends State<Login> {
           showDropdownIcon: true,
           initialCountryCode: Constant.initialCountryCode,
           // Only Côte d'Ivoire numbers are allowed for now.
-          countries: intl_countries.countries
-              .where((c) => c.code == 'CI')
-              .toList(),
+          countries:
+              intl_countries.countries.where((c) => c.code == 'CI').toList(),
           dropdownTextStyle: Utils.googleFontStyle(1, 16, FontStyle.normal,
               Theme.of(context).colorScheme.surface, FontWeight.w600),
           pickerDialogStyle: PickerDialogStyle(

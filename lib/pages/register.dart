@@ -4,6 +4,7 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/countries.dart' as intl_countries;
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:provider/provider.dart';
+import 'package:myBonus/pages/home.dart';
 import 'package:myBonus/pages/normallogin.dart';
 import 'package:myBonus/utils/constant.dart';
 import 'package:myBonus/utils/dimens.dart';
@@ -16,7 +17,9 @@ import 'package:myBonus/widget/myimage.dart';
 import 'package:myBonus/widget/mytext.dart';
 
 class Register extends StatefulWidget {
-  const Register({super.key});
+  /// Vrai quand on arrive de la connexion e-mail : « Se connecter » y revient.
+  final bool fromEmailLogin;
+  const Register({super.key, this.fromEmailLogin = false});
 
   @override
   State<Register> createState() => RegisterState();
@@ -85,10 +88,10 @@ class RegisterState extends State<Register> {
               // Enter Mobilenumber Text
               MyText(
                   color: gray,
-                  text: "enteryouremailandpasswordtologin",
+                  text: "createaccountsubtitle",
                   multilanguage: true,
                   fontsize: Dimens.textMedium,
-                  maxline: 1,
+                  maxline: 2,
                   inter: 1,
                   overflow: TextOverflow.ellipsis,
                   textalign: TextAlign.left,
@@ -241,9 +244,8 @@ class RegisterState extends State<Register> {
           showDropdownIcon: true,
           initialCountryCode: Constant.initialCountryCode,
           // Only Côte d'Ivoire numbers are allowed for now.
-          countries: intl_countries.countries
-              .where((c) => c.code == 'CI')
-              .toList(),
+          countries:
+              intl_countries.countries.where((c) => c.code == 'CI').toList(),
           dropdownTextStyle: GoogleFonts.inter(
               fontSize: Dimens.textMedium,
               fontStyle: FontStyle.normal,
@@ -364,14 +366,15 @@ class RegisterState extends State<Register> {
   Widget goingLogin() {
     return InkWell(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) {
-              return const NormalLogin();
-            },
-          ),
-        );
+        // Jamais de push : l'aller-retour empilerait les pages sans fin.
+        if (widget.fromEmailLogin) {
+          Navigator.pop(context);
+        } else {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const NormalLogin()),
+          );
+        }
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -454,37 +457,7 @@ class RegisterState extends State<Register> {
             } else if (!emailValidation) {
               Utils.showSnackbar(context, "invalidemailaddress", true);
             } else {
-              /* Device Token And Device Type Not Parsing Other All Filed Passing in This Api */
-              await generalProvider.getRegister(
-                  Constant.normalLoginType,
-                  fullnameController.text,
-                  emailController.text,
-                  numberController.text,
-                  passwordController.text,
-                  countrycode,
-                  countryname,
-                  "",
-                  "");
-
-              generalProvider.setLoading(true);
-
-              if (!generalProvider.loading) {
-                if (generalProvider.registerModel.status == 200 &&
-                    (generalProvider.registerModel.result != null ||
-                        ((generalProvider.registerModel.result?.length ?? 0) >
-                            0))) {
-                  generalprovider.setLoading(false);
-                  if (!context.mounted) return;
-                  Utils.showSnackbar(context,
-                      generalProvider.registerModel.message ?? "", false);
-                  Navigator.pop(context);
-                } else {
-                  generalprovider.setLoading(false);
-                  if (!context.mounted) return;
-                  Utils.showSnackbar(context,
-                      generalProvider.registerModel.message ?? "", false);
-                }
-              }
+              await registerAndLogin();
             }
           },
           child: Container(
@@ -501,7 +474,7 @@ class RegisterState extends State<Register> {
             ),
             child: MyText(
                 color: white,
-                text: "login",
+                text: "createaccount",
                 fontsize: Dimens.textBig,
                 maxline: 1,
                 multilanguage: true,
@@ -514,5 +487,83 @@ class RegisterState extends State<Register> {
         );
       }
     });
+  }
+
+  // Crée le compte puis connecte directement l'utilisateur : il n'a pas à
+  // ressaisir son e-mail et son mot de passe.
+  Future<void> registerAndLogin() async {
+    if (generalProvider.isProgressLoading) return;
+    final email = emailController.text;
+    final password = passwordController.text;
+    generalProvider.setLoading(true);
+
+    try {
+      await generalProvider.getRegister(
+          Constant.normalLoginType,
+          fullnameController.text,
+          email,
+          numberController.text,
+          password,
+          countrycode,
+          countryname,
+          "",
+          "");
+    } catch (e) {
+      printLog("register Exception ===> $e");
+      generalProvider.setLoading(false);
+      if (mounted) {
+        Utils.showSnackbar(context, "registerfail", true);
+      }
+      return;
+    }
+
+    if (generalProvider.registerModel.status != 200) {
+      generalProvider.setLoading(false);
+      if (!mounted) return;
+      Utils.showSnackbar(
+          context, generalProvider.registerModel.message ?? "", false);
+      return;
+    }
+
+    // La réponse de /login contient l'état d'abonnement, pas celle de
+    // /register.
+    try {
+      await generalProvider.getLogin(
+          Constant.normalLoginType, "", email, password, "", "", "", "");
+      final user = generalProvider.loginModel.status == 200
+          ? generalProvider.loginModel.result?.firstOrNull
+          : null;
+      if (user != null) {
+        await Utils.saveUserCreds(
+          userID: user.id.toString(),
+          userName: user.fullName.toString(),
+          userEmail: user.email.toString(),
+          usercountrycode: user.countryCode.toString(),
+          usercountryname: user.countryName.toString(),
+          userMobile: user.mobileNumber.toString(),
+          userImage: user.image.toString(),
+          userPremium: user.isBuy.toString(),
+          userType: user.type.toString(),
+        );
+        generalProvider.setLoading(false);
+        if (!mounted) return;
+        Utils.showSnackbar(context, "registersuccess", true);
+        Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => const Home()),
+            (Route route) => false);
+        return;
+      }
+    } catch (e) {
+      printLog("login after register Exception ===> $e");
+    }
+
+    // Compte créé mais connexion automatique impossible.
+    generalProvider.setLoading(false);
+    if (!mounted) return;
+    Utils.showSnackbar(context, "registersuccess", true);
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const NormalLogin()),
+    );
   }
 }

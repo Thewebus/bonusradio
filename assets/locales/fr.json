@@ -150,11 +150,11 @@
   "mobile_number": "Numéro de portable",
   "donthaveanaccount": "Vous n'avez pas de compte ?",
   "alreadyhaveanaccount": "Vous avez déjà un compte ?",
-  "register": "Registre",
+  "register": "Créer un compte",
   "full_name": "Nom et prénom",
   "darkmode": "Mode",
   "podcast": "Podcasts",
-  "liveevents": "Films",
+  "liveevents": "Vidéos",
   "free": "Gratuit",
   "freeevntdiscription": "Arrivez tôt pour regarder cet événement en direct absolument gratuitement",
   "newreleasepodcast": "Podcast de la nouvelle version",
@@ -175,5 +175,10 @@
   "playyourevent": "Regarder votre vidéo",
   "readmore": "  En savoir plus",
   "readless": " Lire moins",
-  "paid": "Payé"
+  "paid": "Payé",
+  "createaccountsubtitle": "Remplissez ces champs pour vous inscrire",
+  "registersuccess": "Inscription réussie, bienvenue !",
+  "loginorcreate": "Connecte-toi ou crée un compte",
+  "autoaccounthint": "Avec votre numéro, Google ou Apple, le compte est créé automatiquement.",
+  "registerfail": "Inscription impossible. Vérifiez votre connexion et réessayez."
 }

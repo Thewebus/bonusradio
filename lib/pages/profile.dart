@@ -1,7 +1,10 @@
+import 'package:flutter_locales/flutter_locales.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:myBonus/pages/editprofile.dart';
 import 'package:myBonus/pages/login.dart';
+import 'package:myBonus/pages/register.dart';
+import 'package:myBonus/widget/mytext.dart';
 import 'package:myBonus/pages/settings.dart';
 import 'package:myBonus/provider/profileprovider.dart';
 import 'package:myBonus/provider/subscriptionprovider.dart';
@@ -57,6 +60,37 @@ class ProfileState extends State<Profile> {
     return isNight ? _buildLiveNeonScaffold() : _buildAbidjanScaffold();
   }
 
+  // Bouton secondaire de l'onglet Compte déconnecté, commun aux deux thèmes.
+  Widget _buildSignUpButton(Color color) {
+    return SizedBox(
+      width: double.infinity,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(30),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const Register()),
+          );
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 13),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            border: Border.all(color: color),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: MyText(
+            color: color,
+            text: "createaccount",
+            multilanguage: true,
+            fontsize: 15,
+            fontwaight: FontWeight.w700,
+          ),
+        ),
+      ),
+    );
+  }
+
   // Compte tab while logged out — the dock's tap handler used to push a
   // full-screen Login() route here instead, which hid the dock and the
   // settings shortcut entirely. Keeping the same header (with its settings
@@ -105,8 +139,8 @@ class ProfileState extends State<Profile> {
                             color: white, size: 40),
                       ),
                       const SizedBox(height: 20),
-                      const Text(
-                        "Connecte-toi pour accéder à ton compte",
+                      Text(
+                        Locales.string(context, "loginorcreate"),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: white,
@@ -137,8 +171,7 @@ class ProfileState extends State<Profile> {
                             );
                           },
                           child: Container(
-                            padding:
-                                const EdgeInsets.symmetric(vertical: 14),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
                             alignment: Alignment.center,
                             decoration: const BoxDecoration(
                               gradient:
@@ -157,6 +190,8 @@ class ProfileState extends State<Profile> {
                           ),
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      _buildSignUpButton(white),
                     ],
                   ),
                 ),
@@ -196,8 +231,8 @@ class ProfileState extends State<Profile> {
                           color: black, size: 40),
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      "Connecte-toi pour accéder à ton compte",
+                    Text(
+                      Locales.string(context, "loginorcreate"),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: black,
@@ -245,6 +280,8 @@ class ProfileState extends State<Profile> {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    _buildSignUpButton(black),
                   ],
                 ),
               ),
@@ -853,5 +890,4 @@ class ProfileState extends State<Profile> {
       ),
     );
   }
-
 }

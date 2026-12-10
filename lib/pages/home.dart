@@ -388,7 +388,7 @@ class _HomeState extends State<Home> {
     return NotchedDock(
       items: [
         const NotchedDockItem(Icons.home_outlined, 'Accueil'),
-        const NotchedDockItem(Icons.live_tv_outlined, 'Films'),
+        const NotchedDockItem(Icons.live_tv_outlined, 'Vidéos'),
         const NotchedDockItem(Icons.radio, 'Radios'),
         const NotchedDockItem(Icons.podcasts_outlined, 'Podcasts'),
         NotchedDockItem(

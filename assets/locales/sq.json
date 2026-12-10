@@ -153,7 +153,7 @@
   "full_name": "Emri i plotë",
   "darkmode": "Modaliteti",
   "podcast": "Podkastet",
-  "liveevents": "Filmat",
+  "liveevents": "Video",
   "onwards": "E tutje",
   "free": "Falas",
   "freeevntdiscription": "Shkoni atje herët për të parë këtë ngjarje të drejtpërdrejtë absolutisht falas",
@@ -175,5 +175,10 @@
   "playyourevent": "Shiko videon tënde",
   "readmore": "  Lexo më shumë",
   "readless": " Lexo më pak",
-  "paid": "I paguar"
+  "paid": "I paguar",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

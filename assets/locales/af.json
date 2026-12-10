@@ -153,7 +153,7 @@
   "full_name": "Volle Naam",
   "darkmode": "Modus",
   "podcast": "Poduitsendings",
-  "liveevents": "Flieke",
+  "liveevents": "Video's",
   "onwards": "Verder",
   "free": "Gratis",
   "freeevntdiscription": "Kom vroeg daar om hierdie regstreekse geleentheid absoluut gratis te kyk",
@@ -175,5 +175,10 @@
   "playyourevent": "Kyk jou video",
   "readmore": "  Lees meer",
   "readless": " Lees minder",
-  "paid": "Betaal"
+  "paid": "Betaal",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }

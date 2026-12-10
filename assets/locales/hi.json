@@ -153,7 +153,7 @@
   "full_name": "पूरा नाम",
   "darkmode": "मोड",
   "podcast": "पॉडकास्ट",
-  "liveevents": "फिल्में",
+  "liveevents": "वीडियो",
   "onwards": "से आगे",
   "free": "मुक्त",
   "freeevntdiscription": "इस लाइव इवेंट को बिल्कुल निःशुल्क देखने के लिए जल्दी वहां पहुंचें",
@@ -175,5 +175,10 @@
   "playyourevent": "अपना वीडियो देखें",
   "readmore": "  और पढ़ें",
   "readless": " कम पढ़ें",
-  "paid": "चुकाया गया"
+  "paid": "चुकाया गया",
+  "createaccountsubtitle": "Fill in these fields to sign up",
+  "registersuccess": "Registration successful, welcome!",
+  "loginorcreate": "Sign in or create an account",
+  "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
+  "registerfail": "Sign up failed. Check your connection and try again."
 }
