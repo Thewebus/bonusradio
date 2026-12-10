@@ -13,3 +13,8 @@ GeneratedPluginRegistrant.java
 # **/*.keystore
 # **/*.jks
 
+
+# Signature Android : jamais dans git
+key.properties
+**/*.jks
+**/*.keystore

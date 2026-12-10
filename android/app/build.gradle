@@ -24,7 +24,7 @@ android {
     defaultConfig {
         applicationId "com.bonusmultimedia.mybonus"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         // Read from pubspec.yaml's `version: <name>+<code>` — bump it there.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -52,7 +52,8 @@ android {
     }
     buildTypes {
         release {
-            signingConfig signingConfigs.debug
+            // Sans key.properties (autre machine), on retombe sur la clé de debug.
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
