@@ -7,6 +7,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 import 'package:myBonus/pages/commonpage.dart';
+import 'package:myBonus/pages/deleteaccount.dart';
 import 'package:myBonus/pages/login.dart';
 import 'package:myBonus/provider/generalprovider.dart';
 import 'package:myBonus/provider/themeprovider.dart';
@@ -172,6 +173,7 @@ class _SettingsState extends State<Settings> {
                         ),
                         const SizedBox(height: 20),
                         _buildLiveNeonLogoutButton(),
+                        _buildDeleteAccountLink(),
                       ],
                     ),
                   ),
@@ -382,6 +384,27 @@ class _SettingsState extends State<Settings> {
     });
   }
 
+  // Commun aux deux thèmes, visible seulement quand on est connecté.
+  Widget _buildDeleteAccountLink() {
+    if (Constant.userID == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: TextButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const DeleteAccount()),
+          );
+        },
+        child: Text(
+          Locales.string(context, "deleteaccount"),
+          style: TextStyle(
+              color: Colors.red.shade400, fontWeight: FontWeight.w600),
+        ),
+      ),
+    );
+  }
+
   Widget _buildLiveNeonLogoutButton() {
     return InkWell(
       focusColor: transparent,
@@ -536,6 +559,7 @@ class _SettingsState extends State<Settings> {
                     ),
                     const SizedBox(height: 20),
                     _buildAbidjanLogoutButton(),
+                    _buildDeleteAccountLink(),
                   ],
                 ),
               ),

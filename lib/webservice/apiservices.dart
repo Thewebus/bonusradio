@@ -61,6 +61,20 @@ class ApiService {
 
   /*  =========================== General Api Start =========================== */
 
+  Future<SuccessModel> deleteAccount(
+      dynamic userId, String password, String firebaseToken) async {
+    Response response = await dio.post(
+      '${baseurl}delete_account',
+      data: {
+        'user_id': userId,
+        'password': password,
+        'firebase_token': firebaseToken,
+      },
+      options: optHeaders,
+    );
+    return SuccessModel.fromJson(response.data);
+  }
+
   Future<GeneralsettingModel> generalSetting() async {
     GeneralsettingModel generalsettingModel;
     String generalsetting = 'general_setting';

@@ -180,5 +180,13 @@
   "registersuccess": "Inscription réussie, bienvenue !",
   "loginorcreate": "Connecte-toi ou crée un compte",
   "autoaccounthint": "Avec votre numéro, Google ou Apple, le compte est créé automatiquement.",
-  "registerfail": "Inscription impossible. Vérifiez votre connexion et réessayez."
+  "registerfail": "Inscription impossible. Vérifiez votre connexion et réessayez.",
+  "deleteaccount": "Supprimer mon compte",
+  "deleteaccountwarning": "La suppression est définitive. Votre profil, vos favoris, vos commentaires et votre historique d'écoute seront effacés, et vos abonnements ne seront plus accessibles. Les justificatifs de paiement exigés par la loi sont conservés sans votre nom ni vos coordonnées.",
+  "deleteaccountconfirm": "Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible.",
+  "deletedefinitively": "Supprimer définitivement",
+  "deleteaccountsuccess": "Votre compte a été supprimé.",
+  "deleteaccountfail": "Suppression impossible. Vérifiez votre connexion et réessayez.",
+  "deleteaccountpassword": "Mot de passe incorrect.",
+  "deleteaccountrelogin": "Pour confirmer votre identité, déconnectez-vous, reconnectez-vous puis réessayez."
 }

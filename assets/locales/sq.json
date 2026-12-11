@@ -180,5 +180,13 @@
   "registersuccess": "Registration successful, welcome!",
   "loginorcreate": "Sign in or create an account",
   "autoaccounthint": "With your phone number, Google or Apple, your account is created automatically.",
-  "registerfail": "Sign up failed. Check your connection and try again."
+  "registerfail": "Sign up failed. Check your connection and try again.",
+  "deleteaccount": "Delete my account",
+  "deleteaccountwarning": "Deletion is permanent. Your profile, favorites, comments and listening history will be erased, and you will lose access to your subscriptions. Payment records required by law are kept without your name or contact details.",
+  "deleteaccountconfirm": "Do you really want to delete your account? This cannot be undone.",
+  "deletedefinitively": "Delete permanently",
+  "deleteaccountsuccess": "Your account has been deleted.",
+  "deleteaccountfail": "Could not delete the account. Check your connection and try again.",
+  "deleteaccountpassword": "Wrong password.",
+  "deleteaccountrelogin": "To confirm your identity, sign out, sign in again and retry."
 }
