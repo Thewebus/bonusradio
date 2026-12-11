@@ -1236,81 +1236,82 @@ class _MusicDetailsState extends State<MusicDetails>
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    InkWell(
-                                      onTap: () {
-                                        musicDetailProvider.getCommentList(
-                                            "2",
-                                            ((audioPlayer
+                                    if (Constant.commentsEnabled)
+                                      InkWell(
+                                        onTap: () {
+                                          musicDetailProvider.getCommentList(
+                                              "2",
+                                              ((audioPlayer
+                                                          .sequenceState
+                                                          .currentSource
+                                                          ?.tag as MediaItem?)
+                                                      ?.artist)
+                                                  .toString(),
+                                              ((audioPlayer
+                                                          .sequenceState
+                                                          .currentSource
+                                                          ?.tag as MediaItem?)
+                                                      ?.id)
+                                                  .toString(),
+                                              "1");
+                                          commentBottomSheet(
+                                            index: 0,
+                                            podcastId: ((audioPlayer
                                                         .sequenceState
                                                         .currentSource
                                                         ?.tag as MediaItem?)
                                                     ?.artist)
                                                 .toString(),
-                                            ((audioPlayer
+                                            episodeId: ((audioPlayer
                                                         .sequenceState
                                                         .currentSource
                                                         ?.tag as MediaItem?)
                                                     ?.id)
                                                 .toString(),
-                                            "1");
-                                        commentBottomSheet(
-                                          index: 0,
-                                          podcastId: ((audioPlayer
-                                                      .sequenceState
-                                                      .currentSource
-                                                      ?.tag as MediaItem?)
-                                                  ?.artist)
-                                              .toString(),
-                                          episodeId: ((audioPlayer
-                                                      .sequenceState
-                                                      .currentSource
-                                                      ?.tag as MediaItem?)
-                                                  ?.id)
-                                              .toString(),
-                                        );
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            15, 8, 15, 8),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          color: homeLiveBadge(context)
-                                              .withValues(alpha: 0.25),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            MyImage(
-                                              width: 18,
-                                              height: 18,
-                                              imagePath: "ic_comment.png",
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .surface,
-                                            ),
-                                            const SizedBox(width: 8),
-                                            MyText(
+                                          );
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.fromLTRB(
+                                              15, 8, 15, 8),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                            color: homeLiveBadge(context)
+                                                .withValues(alpha: 0.25),
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              MyImage(
+                                                width: 18,
+                                                height: 18,
+                                                imagePath: "ic_comment.png",
                                                 color: Theme.of(context)
                                                     .colorScheme
                                                     .surface,
-                                                text: Utils.kmbGenerator(
-                                                    int.parse(((audioPlayer
-                                                                .sequenceState
-                                                                .currentSource
-                                                                ?.tag as MediaItem?)
-                                                            ?.extras?['total_comment'])
-                                                        .toString())),
-                                                multilanguage: false,
-                                                textalign: TextAlign.center,
-                                                fontsize: Dimens.textTitle,
-                                                maxline: 1,
-                                                fontwaight: FontWeight.w500,
-                                                overflow: TextOverflow.ellipsis,
-                                                fontstyle: FontStyle.normal),
-                                          ],
+                                              ),
+                                              const SizedBox(width: 8),
+                                              MyText(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .surface,
+                                                  text: Utils.kmbGenerator(
+                                                      int.parse(((audioPlayer
+                                                                  .sequenceState
+                                                                  .currentSource
+                                                                  ?.tag as MediaItem?)
+                                                              ?.extras?['total_comment'])
+                                                          .toString())),
+                                                  multilanguage: false,
+                                                  textalign: TextAlign.center,
+                                                  fontsize: Dimens.textTitle,
+                                                  maxline: 1,
+                                                  fontwaight: FontWeight.w500,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  fontstyle: FontStyle.normal),
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ),
                                     const SizedBox(width: 10),
                                     InkWell(
                                       onTap: () {

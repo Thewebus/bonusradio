@@ -10,6 +10,10 @@ class Constant {
   /* SherdPrefrence OneSignal App ID keyId */
   static const String oneSignalAppIdKey = "onesignal_apid";
 
+  // Commentaires désactivés : Google Play exige signalement et blocage avant
+  // de laisser les utilisateurs publier. À réactiver une fois ceux-ci ajoutés.
+  static const bool commentsEnabled = false;
+
   static String? userID;
   static String? userImage;
   static String currencySymbol = "";
