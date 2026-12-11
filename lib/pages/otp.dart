@@ -359,6 +359,7 @@ class _OTPState extends State<OTP> {
           userImage: generalProvider.loginModel.result?[0].image.toString(),
           userPremium: generalProvider.loginModel.result?[0].isBuy.toString(),
           userType: generalProvider.loginModel.result?[0].type.toString(),
+          apiToken: generalProvider.loginModel.result?[0].apiToken,
         );
 
         // Set UserID for Next
@@ -371,6 +372,8 @@ class _OTPState extends State<OTP> {
             (Route route) => false);
       } else {
         generalProvider.setLoading(false);
+        if (!mounted) return;
+        Utils.showSnackbar(context, "loginfail", true);
       }
     }
   }

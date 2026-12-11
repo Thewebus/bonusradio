@@ -43,7 +43,8 @@ class _DeleteAccountState extends State<DeleteAccount> {
   Future<void> _readUserType() async {
     final type = await SharedPref().read("usertype");
     if (!mounted) return;
-    setState(() => needsPassword = "$type" == Constant.normalLoginType.toString());
+    setState(
+        () => needsPassword = "$type" == Constant.normalLoginType.toString());
   }
 
   Future<bool> _confirm() async {
@@ -103,7 +104,9 @@ class _DeleteAccountState extends State<DeleteAccount> {
               (Route route) => false);
           return;
         }
-        if (result.status == 401) {
+        if (result.status == 403) {
+          message = "deleteaccountrelogin";
+        } else if (result.status == 401) {
           message =
               needsPassword ? "deleteaccountpassword" : "deleteaccountrelogin";
         }
@@ -131,16 +134,7 @@ class _DeleteAccountState extends State<DeleteAccount> {
     } catch (e) {
       printLog("signOut Exception ===> $e");
     }
-    await Utils.saveUserCreds(
-        userID: null,
-        userName: null,
-        userEmail: null,
-        userMobile: null,
-        usercountryname: null,
-        usercountrycode: null,
-        userImage: null,
-        userPremium: null,
-        userType: null);
+    await Utils.clearSession();
   }
 
   @override

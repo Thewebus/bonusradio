@@ -73,7 +73,8 @@ List<Widget> settingsAppBarAction(BuildContext context, {bool light = false}) {
           color: white,
           shape: BoxShape.circle,
           boxShadow: [
-            BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2)),
+            BoxShadow(
+                color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2)),
           ],
         ),
         child: const Icon(Icons.settings, color: black, size: 20),
@@ -605,6 +606,7 @@ class Utils {
     required dynamic userImage,
     required dynamic userPremium,
     required dynamic userType,
+    required String? apiToken,
   }) async {
     SharedPref sharedPref = SharedPref();
     if (userID != null) {
@@ -617,7 +619,9 @@ class Utils {
       await sharedPref.save("userimage", userImage);
       await sharedPref.save("userpremium", userPremium);
       await sharedPref.save("usertype", userType);
+      await sharedPref.save("apitoken", apiToken ?? "");
     } else {
+      await sharedPref.remove("apitoken");
       await sharedPref.remove("userid");
       await sharedPref.remove("username");
       await sharedPref.remove("userimage");
@@ -632,6 +636,19 @@ class Utils {
     Constant.userImage = await sharedPref.read("userimage");
     printLog('setUserId userID ==> ${Constant.userID}');
   }
+
+  /// Efface la session enregistrée sur l'appareil.
+  static Future<void> clearSession() => saveUserCreds(
+      userID: null,
+      userName: null,
+      userEmail: null,
+      userMobile: null,
+      usercountryname: null,
+      usercountrycode: null,
+      userImage: null,
+      userPremium: null,
+      userType: null,
+      apiToken: null);
 
   static Future<bool> checkPremiumUser() async {
     SharedPref sharedPre = SharedPref();
@@ -658,6 +675,7 @@ class Utils {
       await sharedPref.save("userid", userID);
     } else {
       await sharedPref.remove("userid");
+      await sharedPref.remove("apitoken");
       await sharedPref.remove("username");
       await sharedPref.remove("userimage");
       await sharedPref.remove("useremail");
@@ -1044,8 +1062,8 @@ class Utils {
     } else {
       /* Better, Youtube & Vimeo Players */
       if (vUploadType == "youtube") {
-        _openYoutubePlayer(context, videoId, videoUrl, vUploadType,
-            videoThumb, stoptime, iscontinueWatching);
+        _openYoutubePlayer(context, videoId, videoUrl, vUploadType, videoThumb,
+            stoptime, iscontinueWatching);
       } else if (vUploadType == "vimeo") {
         Navigator.push(
           context,

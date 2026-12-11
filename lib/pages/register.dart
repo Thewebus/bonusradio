@@ -544,6 +544,7 @@ class RegisterState extends State<Register> {
           userImage: user.image.toString(),
           userPremium: user.isBuy.toString(),
           userType: user.type.toString(),
+          apiToken: user.apiToken,
         );
         generalProvider.setLoading(false);
         if (!mounted) return;

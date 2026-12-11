@@ -89,6 +89,10 @@ class SplashState extends State<Splash> with TickerProviderStateMixin {
     final profileProvider =
         Provider.of<ProfileProvider>(context, listen: false);
     Constant.userID = await SharedPref().read('userid');
+    if (Constant.userID != null &&
+        (await SharedPref().read('apitoken') ?? "").isEmpty) {
+      await Utils.clearSession();
+    }
     if (!mounted) return;
 
     final Future<void> work = Future.wait([

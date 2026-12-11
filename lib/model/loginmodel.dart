@@ -55,6 +55,9 @@ class Result {
   String? updatedAt;
   int? isBuy;
 
+  /// Jeton de session de l'API, présent seulement dans la réponse de /login.
+  String? apiToken;
+
   Result({
     this.id,
     this.userName,
@@ -71,9 +74,11 @@ class Result {
     this.createdAt,
     this.updatedAt,
     this.isBuy,
+    this.apiToken,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
+        apiToken: json["api_token"],
         id: json["id"],
         userName: json["user_name"],
         fullName: json["full_name"],

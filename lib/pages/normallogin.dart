@@ -370,6 +370,7 @@ class _NormalLoginState extends State<NormalLogin> {
           userImage: generalProvider.loginModel.result?[0].image.toString(),
           userPremium: generalProvider.loginModel.result?[0].isBuy.toString(),
           userType: generalProvider.loginModel.result?[0].type.toString(),
+          apiToken: generalProvider.loginModel.result?[0].apiToken,
         );
 
         generalProvider.setLoading(false);

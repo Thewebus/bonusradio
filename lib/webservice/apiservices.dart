@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:myBonus/model/adspremiummodel.dart';
@@ -35,6 +36,7 @@ import 'package:myBonus/model/videoseriesmodel.dart';
 import 'package:myBonus/model/successmodel.dart';
 import 'package:myBonus/model/updateprofilemodel.dart';
 import 'package:myBonus/utils/constant.dart';
+import 'package:myBonus/utils/sharedpref.dart';
 
 class ApiService {
   String baseurl = Constant().baseurl;
@@ -45,6 +47,26 @@ class ApiService {
   });
   ApiService() {
     dio = Dio();
+    dio.interceptors.add(InterceptorsWrapper(
+      // Le serveur identifie l'utilisateur par ce jeton, pas par user_id.
+      onRequest: (options, handler) async {
+        final token = await SharedPref().read("apitoken");
+        if (token != null &&
+            token.isNotEmpty &&
+            options.uri.toString().startsWith(baseurl)) {
+          options.headers["Authorization"] = "Bearer $token";
+        }
+        handler.next(options);
+      },
+      // 403 : le jeton n'est plus accepté, il faut se reconnecter.
+      onResponse: (response, handler) async {
+        final data = response.data;
+        if (data is Map && data["status"] == 403) {
+          await Utils.clearSession();
+        }
+        handler.next(response);
+      },
+    ));
     if (kDebugMode) {
       dio.interceptors.add(
         PrettyDioLogger(
@@ -134,6 +156,12 @@ class ApiService {
       deviceType, countryCode, countryName) async {
     LoginModel loginModel;
     String login = "login";
+    // SMS, Google et Apple : le jeton Firebase prouve l'identité au serveur.
+    String firebaseToken = "";
+    if ("$type" != Constant.normalLoginType) {
+      firebaseToken =
+          await FirebaseAuth.instance.currentUser?.getIdToken(true) ?? "";
+    }
     Response response = await dio.post(
       '$baseurl$login',
       data: FormData.fromMap({
@@ -141,6 +169,7 @@ class ApiService {
         'mobile_number': mobile,
         'email': email,
         'password': password,
+        'firebase_token': firebaseToken,
         'device_token': deviceToken,
         'device_type': deviceType,
         'country_code': countryCode,
